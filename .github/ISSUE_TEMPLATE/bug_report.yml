@@ -1,0 +1,40 @@
+name: Bug report
+description: Something does not work the way it should
+labels: [bug]
+body:
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: App version
+      placeholder: "0.1.0, or the commit you built from"
+    validations:
+      required: true
+  - type: input
+    id: android
+    attributes:
+      label: Android version and device
+      placeholder: "Android 15, Pixel 8"
+    validations:
+      required: true
+  - type: input
+    id: server
+    attributes:
+      label: Server (if relevant)
+      description: Which SSH server, and which key type or authentication method.
+      placeholder: "OpenSSH 9.6 on Debian, ed25519 key"
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: >
+        Output of `adb logcat` around the failure, if you have it.
+        Please redact hostnames and anything else you would rather not publish —
+        and never paste a private key.
+      render: text

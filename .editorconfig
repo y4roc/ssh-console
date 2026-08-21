@@ -12,6 +12,9 @@ indent_size = 4
 # ktlint_official reindents class bodies under an annotated constructor and splits short
 # parameter lists across lines; intellij_idea matches kotlin.code.style=official in gradle.properties.
 ktlint_code_style = intellij_idea
+# Collapses a single-expression lambda onto one line even when the result is far past the
+# line limit, which ktlint then reports as an unfixable violation.
+ktlint_standard_function-literal = disabled
 ktlint_standard_function-naming = disabled
 ktlint_standard_property-naming = disabled
 max_line_length = 120

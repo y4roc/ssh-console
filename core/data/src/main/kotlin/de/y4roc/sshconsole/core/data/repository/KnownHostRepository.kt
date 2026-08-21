@@ -25,6 +25,11 @@ class KnownHostRepository
             keyType: String,
         ): KnownHost? = dao.find(hostname, port, keyType)?.toModel()
 
+        override suspend fun findAll(
+            hostname: String,
+            port: Int,
+        ): List<KnownHost> = dao.findAllForHost(hostname, port).map(KnownHostEntity::toModel)
+
         override suspend fun save(knownHost: KnownHost) = dao.upsert(KnownHostEntity.fromModel(knownHost))
 
         override suspend fun delete(

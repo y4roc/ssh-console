@@ -13,6 +13,17 @@ interface HostKeyStore {
         keyType: String,
     ): KnownHost?
 
+    /**
+     * Every key stored for this host, one per algorithm.
+     *
+     * Used to tell the server which host key algorithms we already trust, so it presents the key
+     * we know instead of another one that would look like a first-time connection.
+     */
+    suspend fun findAll(
+        hostname: String,
+        port: Int,
+    ): List<KnownHost>
+
     suspend fun save(knownHost: KnownHost)
 
     suspend fun delete(

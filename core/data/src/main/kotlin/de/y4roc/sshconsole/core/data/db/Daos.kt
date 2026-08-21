@@ -87,6 +87,12 @@ interface KnownHostDao {
         keyType: String,
     ): KnownHostEntity?
 
+    @Query("SELECT * FROM known_hosts WHERE hostname = :hostname AND port = :port")
+    suspend fun findAllForHost(
+        hostname: String,
+        port: Int,
+    ): List<KnownHostEntity>
+
     @Upsert
     suspend fun upsert(knownHost: KnownHostEntity)
 
