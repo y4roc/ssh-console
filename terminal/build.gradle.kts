@@ -6,7 +6,7 @@ plugins {
 // See THIRD_PARTY.md in the repository root for provenance and the list of modifications.
 android {
     namespace = "com.termux.view"
-    compileSdk = 36
+    compileSdk = 37
 
     defaultConfig {
         minSdk = 26
