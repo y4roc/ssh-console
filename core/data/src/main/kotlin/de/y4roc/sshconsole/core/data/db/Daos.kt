@@ -70,9 +70,6 @@ interface SshKeyDao {
 
     @Query("DELETE FROM ssh_keys WHERE id = :id")
     suspend fun delete(id: Long)
-
-    @Query("SELECT COUNT(*) FROM ssh_keys WHERE requiresBiometricUnlock = 1")
-    suspend fun countBiometricProtected(): Int
 }
 
 @Dao
@@ -102,7 +99,4 @@ interface KnownHostDao {
         port: Int,
         keyType: String,
     )
-
-    @Query("DELETE FROM known_hosts WHERE id = :id")
-    suspend fun deleteById(id: Long)
 }

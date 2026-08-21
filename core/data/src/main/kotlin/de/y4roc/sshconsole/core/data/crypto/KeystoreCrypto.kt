@@ -58,19 +58,6 @@ class KeystoreCrypto
             blob: EncryptedBlob,
         ): ByteArray = cipher.doFinal(blob.ciphertext)
 
-        /** True once the biometric-bound key exists, i.e. at least one key is protected by it. */
-        fun hasBiometricKey(): Boolean = keyStore.containsAlias(ALIAS_BIOMETRIC)
-
-        /**
-         * Drops the biometric-bound Keystore key.
-         *
-         * Android invalidates this key by itself when the user enrols a new fingerprint or removes
-         * their screen lock; call this to clear it out after everything it protected is gone.
-         */
-        fun deleteBiometricKey() {
-            if (keyStore.containsAlias(ALIAS_BIOMETRIC)) keyStore.deleteEntry(ALIAS_BIOMETRIC)
-        }
-
         private fun secretKey(biometricBound: Boolean): SecretKey {
             val alias = if (biometricBound) ALIAS_BIOMETRIC else ALIAS_DEFAULT
             val existing = keyStore.getKey(alias, null) as SecretKey?

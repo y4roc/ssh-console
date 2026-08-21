@@ -1,0 +1,30 @@
+An SSH terminal for Android built around two things: key files that are pleasant to
+use, and a terminal you can actually operate with your thumbs.
+
+Keys
+
+* Import the key files you already have — OpenSSH, PKCS#8, older PEM and PuTTY .ppk —
+  from the file picker or the clipboard, passphrase-protected or not.
+* Generate Ed25519 or RSA-4096 keys on the device, and copy or share the public key
+  ready to paste into authorized_keys.
+* Private keys are encrypted with an AES-256-GCM key held in the Android Keystore,
+  which cannot leave the device. Per key, you can require a fingerprint or the screen
+  lock before it is used.
+
+Terminal
+
+* The Termux terminal emulator, so vim, htop, tmux and 256 colours behave.
+* An extra-keys row above the keyboard: Esc, sticky Ctrl and Alt, Tab, arrows,
+  Home/End/PgUp/PgDn, the F-keys, and the punctuation phone keyboards bury.
+* Pinch to change the font size, long-press to select and copy.
+* Sessions survive switching apps, and several can be open at once.
+
+Connecting
+
+* Quick connect: type user@host:port and go, without saving anything.
+* Saved hosts with favourites and an optional command to run on login.
+* Host keys are verified trust-on-first-use, with the SHA-256 fingerprint shown the way
+  OpenSSH prints it. A key that changed is treated as a warning, not a yes/no question.
+
+No accounts, no telemetry, no advertising, and no network access beyond the hosts you
+connect to yourself. Free software under the GPL-3.0.

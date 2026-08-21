@@ -1,0 +1,7 @@
+First build.
+
+* Saved hosts and quick connect
+* Key import, on-device key generation, optional biometric unlock
+* Terminal with an extra-keys row, pinch zoom, selection and copy
+* Trust-on-first-use host key verification
+* Sessions kept alive in the background

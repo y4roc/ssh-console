@@ -52,9 +52,6 @@ class SessionManager
         private val _sessions = MutableStateFlow<List<TerminalSessionHandle>>(emptyList())
         val sessions: StateFlow<List<TerminalSessionHandle>> = _sessions.asStateFlow()
 
-        /** Called when the first session opens and when the last one closes, to run the service. */
-        var onSessionCountChanged: ((Int) -> Unit)? = null
-
         fun session(id: String): TerminalSessionHandle? = _sessions.value.firstOrNull { it.id == id }
 
         /**
@@ -74,7 +71,6 @@ class SessionManager
             val handle = TerminalSessionHandle(id, host, terminal)
 
             _sessions.value = _sessions.value + handle
-            onSessionCountChanged?.invoke(_sessions.value.size)
 
             handle.connectJob = scope.launch { connect(handle) }
             return id
@@ -84,13 +80,11 @@ class SessionManager
             val handle = session(id) ?: return
             handle.tearDown()
             _sessions.value = _sessions.value - handle
-            onSessionCountChanged?.invoke(_sessions.value.size)
         }
 
         fun closeAll() {
             _sessions.value.forEach { it.tearDown() }
             _sessions.value = emptyList()
-            onSessionCountChanged?.invoke(0)
         }
 
         /** Reconnects a session that failed or was disconnected, reusing the same terminal history. */
