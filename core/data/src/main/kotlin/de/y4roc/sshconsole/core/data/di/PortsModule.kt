@@ -14,7 +14,6 @@ import javax.inject.Singleton
 @Module
 @InstallIn(SingletonComponent::class)
 abstract class PortsModule {
-
     @Binds
     @Singleton
     abstract fun bindHostKeyStore(impl: KnownHostRepository): HostKeyStore

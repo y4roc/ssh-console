@@ -9,7 +9,6 @@ import javax.crypto.Cipher
  * `FragmentActivity` and this module must stay free of UI.
  */
 interface BiometricGate {
-
     /** Whether the device can prompt at all — a sensor or a screen lock is enrolled. */
     fun canAuthenticate(): Boolean
 
@@ -18,8 +17,14 @@ interface BiometricGate {
      *
      * @throws BiometricAuthenticationException if the user cancels or authentication fails.
      */
-    suspend fun authorize(cipher: Cipher, reason: String): Cipher
+    suspend fun authorize(
+        cipher: Cipher,
+        reason: String,
+    ): Cipher
 }
 
 /** Thrown when the user dismisses the biometric prompt or the device refuses to authenticate. */
-class BiometricAuthenticationException(message: String, cause: Throwable? = null) : Exception(message, cause)
+class BiometricAuthenticationException(
+    message: String,
+    cause: Throwable? = null,
+) : Exception(message, cause)

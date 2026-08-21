@@ -5,7 +5,6 @@ import de.y4roc.sshconsole.core.model.HostKeyConfirmer
 
 /** Opens interactive shells. One implementation today ([SshjClient]); the interface keeps it swappable. */
 interface SshClient {
-
     /**
      * Connects, authenticates and starts a login shell.
      *

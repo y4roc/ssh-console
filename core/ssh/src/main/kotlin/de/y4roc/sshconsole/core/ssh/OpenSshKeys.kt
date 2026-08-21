@@ -9,7 +9,6 @@ import java.util.Base64
 
 /** Encoding of public keys in the shapes OpenSSH uses, and the fingerprints people compare. */
 object OpenSshKeys {
-
     private const val FINGERPRINT_PREFIX = "SHA256:"
 
     /** The SSH wire encoding of [publicKey]: the bytes that sit base64-encoded in `authorized_keys`. */
@@ -22,7 +21,10 @@ object OpenSshKeys {
     }
 
     /** One `authorized_keys` line: `<algorithm> <base64> <comment>`, without a trailing newline. */
-    fun authorizedKeysLine(publicKey: PublicKey, comment: String): String {
+    fun authorizedKeysLine(
+        publicKey: PublicKey,
+        comment: String,
+    ): String {
         val algorithm = KeyType.fromKey(publicKey).toString()
         val encoded = Base64.getEncoder().encodeToString(wireFormat(publicKey))
         return if (comment.isBlank()) "$algorithm $encoded" else "$algorithm $encoded $comment"
@@ -38,6 +40,5 @@ object OpenSshKeys {
     }
 
     /** Maps a public key onto the app's key type, or `null` for an algorithm the app does not model. */
-    fun typeOf(publicKey: PublicKey): SshKeyType? =
-        SshKeyType.fromAlgorithmName(KeyType.fromKey(publicKey).toString())
+    fun typeOf(publicKey: PublicKey): SshKeyType? = SshKeyType.fromAlgorithmName(KeyType.fromKey(publicKey).toString())
 }

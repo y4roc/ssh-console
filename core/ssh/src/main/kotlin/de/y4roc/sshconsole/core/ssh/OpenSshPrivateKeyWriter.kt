@@ -19,7 +19,6 @@ import java.util.Base64
  * Format reference: OpenSSH `PROTOCOL.key`.
  */
 object OpenSshPrivateKeyWriter {
-
     private const val AUTH_MAGIC = "openssh-key-v1"
     private const val NONE = "none"
     private const val BLOCK_SIZE = 8
@@ -30,7 +29,10 @@ object OpenSshPrivateKeyWriter {
     private val random = SecureRandom()
 
     /** @return the PEM text, newline-terminated, ready to be stored or written to a file. */
-    fun write(keyPair: KeyPair, comment: String): String {
+    fun write(
+        keyPair: KeyPair,
+        comment: String,
+    ): String {
         val publicKeyBlob = OpenSshKeys.wireFormat(keyPair.public)
         val privateSection = privateSection(keyPair, publicKeyBlob, comment)
 
@@ -47,7 +49,11 @@ object OpenSshPrivateKeyWriter {
         return armor(container.compactData)
     }
 
-    private fun privateSection(keyPair: KeyPair, publicKeyBlob: ByteArray, comment: String): ByteArray {
+    private fun privateSection(
+        keyPair: KeyPair,
+        publicKeyBlob: ByteArray,
+        comment: String,
+    ): ByteArray {
         // The two check integers must match after decryption; they are how OpenSSH detects a
         // wrong passphrase. They are random even for an unencrypted key, as ssh-keygen does.
         val checkInt = random.nextInt().toLong() and 0xFFFFFFFFL
@@ -67,7 +73,11 @@ object OpenSshPrivateKeyWriter {
         return section.compactData
     }
 
-    private fun putPrivateKey(buffer: Buffer.PlainBuffer, keyPair: KeyPair, publicKeyBlob: ByteArray) {
+    private fun putPrivateKey(
+        buffer: Buffer.PlainBuffer,
+        keyPair: KeyPair,
+        publicKeyBlob: ByteArray,
+    ) {
         when (val privateKey = keyPair.private) {
             is EdDSAPrivateKey -> {
                 val publicBytes = (keyPair.public as EdDSAPublicKey).abyte

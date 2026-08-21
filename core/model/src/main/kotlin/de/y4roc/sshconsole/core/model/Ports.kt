@@ -7,12 +7,19 @@ package de.y4roc.sshconsole.core.model
  * the persistence module, and the persistence module can implement it without knowing about SSH.
  */
 interface HostKeyStore {
-
-    suspend fun find(hostname: String, port: Int, keyType: String): KnownHost?
+    suspend fun find(
+        hostname: String,
+        port: Int,
+        keyType: String,
+    ): KnownHost?
 
     suspend fun save(knownHost: KnownHost)
 
-    suspend fun delete(hostname: String, port: Int, keyType: String)
+    suspend fun delete(
+        hostname: String,
+        port: Int,
+        keyType: String,
+    )
 }
 
 /**
@@ -22,14 +29,17 @@ interface HostKeyStore {
  * them; the implementation overwrites them once [block] returns.
  */
 interface PrivateKeyStore {
-
     /**
      * Decrypts the private key for [keyId] — prompting for biometrics if the key requires it —
      * and passes the OpenSSH-formatted bytes to [block].
      *
      * @param reason shown in the biometric prompt, e.g. "Connect to prod-web".
      */
-    suspend fun <T> withPrivateKey(keyId: Long, reason: String, block: (ByteArray) -> T): T
+    suspend fun <T> withPrivateKey(
+        keyId: Long,
+        reason: String,
+        block: (ByteArray) -> T,
+    ): T
 }
 
 /**
@@ -38,7 +48,6 @@ interface PrivateKeyStore {
  * Implemented by the UI; called from the SSH handshake, which blocks until it returns.
  */
 fun interface HostKeyConfirmer {
-
     /** `true` to accept the key and store it, `false` to abort the connection. */
     suspend fun confirm(prompt: HostKeyPrompt): Boolean
 }

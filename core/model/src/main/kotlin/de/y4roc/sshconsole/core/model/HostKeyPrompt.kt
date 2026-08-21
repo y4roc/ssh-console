@@ -6,7 +6,6 @@ package de.y4roc.sshconsole.core.model
  * The SSH layer suspends the handshake and emits one of these; the UI shows it and answers.
  */
 sealed interface HostKeyPrompt {
-
     val hostname: String
     val port: Int
     val keyType: String

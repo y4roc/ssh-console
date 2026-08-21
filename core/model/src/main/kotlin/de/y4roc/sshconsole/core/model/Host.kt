@@ -24,15 +24,16 @@ data class Host(
 
     /** `user@hostname`, with `:port` appended when it is not the default. */
     val address: String
-        get() = buildString {
-            append(username)
-            append('@')
-            append(hostname)
-            if (port != DEFAULT_SSH_PORT) {
-                append(':')
-                append(port)
+        get() =
+            buildString {
+                append(username)
+                append('@')
+                append(hostname)
+                if (port != DEFAULT_SSH_PORT) {
+                    append(':')
+                    append(port)
+                }
             }
-        }
 
     companion object {
         const val DEFAULT_SSH_PORT = 22

@@ -23,7 +23,10 @@ data class SshKey(
 )
 
 /** Key algorithms the app can store and generate. */
-enum class SshKeyType(val algorithmName: String, val displayName: String) {
+enum class SshKeyType(
+    val algorithmName: String,
+    val displayName: String,
+) {
     ED25519("ssh-ed25519", "Ed25519"),
     ECDSA_NISTP256("ecdsa-sha2-nistp256", "ECDSA P-256"),
     ECDSA_NISTP384("ecdsa-sha2-nistp384", "ECDSA P-384"),

@@ -9,7 +9,6 @@ import androidx.room.RoomDatabase
     exportSchema = true,
 )
 abstract class SshConsoleDatabase : RoomDatabase() {
-
     abstract fun hostDao(): HostDao
 
     abstract fun sshKeyDao(): SshKeyDao

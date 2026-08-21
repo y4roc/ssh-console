@@ -16,7 +16,6 @@ import java.security.Security
  * that guards our private keys is selected by key, not by priority, and is unaffected.
  */
 object SshSecurity {
-
     @Volatile
     private var installed = false
 

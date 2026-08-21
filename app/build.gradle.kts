@@ -42,15 +42,25 @@ android {
         }
     }
 
-    packaging {
-        resources.excludes += setOf(
-            // sshj and Bouncy Castle ship duplicate metadata that the packager would trip over.
-            "META-INF/{AL2.0,LGPL2.1,LICENSE*,NOTICE*,DEPENDENCIES}",
-            "META-INF/versions/9/OSGI-INF/MANIFEST.MF",
-            "META-INF/BC*.SF",
-        )
+    lint {
+        abortOnError = true
+        // Network-dependent and noisy in CI; dependency bumps are handled deliberately, and
+        // Bouncy Castle in particular is pinned so bcprov and bcutil stay on one version.
+        disable += "NewerVersionAvailable"
+        // The adaptive launcher icon lives in mipmap-anydpi-v26, the layout every Android
+        // toolchain generates; a bare mipmap-anydpi folder does not resolve at link time.
+        disable += "ObsoleteSdkInt"
     }
 
+    packaging {
+        resources.excludes +=
+            setOf(
+                // sshj and Bouncy Castle ship duplicate metadata that the packager would trip over.
+                "META-INF/{AL2.0,LGPL2.1,LICENSE*,NOTICE*,DEPENDENCIES}",
+                "META-INF/versions/9/OSGI-INF/MANIFEST.MF",
+                "META-INF/BC*.SF",
+            )
+    }
 }
 
 dependencies {

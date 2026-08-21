@@ -12,18 +12,29 @@ plugins {
 // Formatting and style for every module. Run `./gradlew spotlessApply` before pushing.
 // The vendored terminal is excluded so it stays byte-comparable with upstream Termux.
 allprojects {
-    apply(plugin = rootProject.libs.plugins.spotless.get().pluginId)
+    apply(
+        plugin =
+            rootProject.libs.plugins.spotless
+                .get()
+                .pluginId,
+    )
 
     spotless {
         kotlin {
             target("src/**/*.kt")
-            ktlint(rootProject.libs.versions.ktlint.get())
+            ktlint(
+                rootProject.libs.versions.ktlint
+                    .get(),
+            )
             trimTrailingWhitespace()
             endWithNewline()
         }
         kotlinGradle {
             target("*.gradle.kts")
-            ktlint(rootProject.libs.versions.ktlint.get())
+            ktlint(
+                rootProject.libs.versions.ktlint
+                    .get(),
+            )
         }
     }
 }

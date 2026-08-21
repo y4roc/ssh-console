@@ -7,7 +7,6 @@ package de.y4roc.sshconsole.core.model
  * `ssh://user@host:port`. IPv6 literals are accepted in brackets (`user@[::1]:22`).
  */
 object QuickConnect {
-
     private const val SCHEME = "ssh://"
 
     /**
@@ -15,7 +14,10 @@ object QuickConnect {
      *
      * @param defaultUsername used when the input carries no `user@` part.
      */
-    fun parse(input: String, defaultUsername: String = ""): Host? {
+    fun parse(
+        input: String,
+        defaultUsername: String = "",
+    ): Host? {
         var rest = input.trim()
         if (rest.isEmpty()) return null
         if (rest.startsWith(SCHEME, ignoreCase = true)) rest = rest.substring(SCHEME.length)

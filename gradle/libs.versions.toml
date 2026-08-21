@@ -16,7 +16,7 @@ lifecycle = "2.11.0"
 hiltNavigationCompose = "1.4.0"
 desugar = "2.1.5"
 sshj = "0.40.0"
-bouncycastle = "1.85.2"
+bouncycastle = "1.85"
 eddsa = "0.3.0"
 slf4j = "1.7.36"
 javaxInject = "1"
@@ -69,6 +69,7 @@ kotlinx-coroutines-test = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-t
 sshj = { module = "com.hierynomus:sshj", version.ref = "sshj" }
 bouncycastle-prov = { module = "org.bouncycastle:bcprov-jdk18on", version.ref = "bouncycastle" }
 bouncycastle-pkix = { module = "org.bouncycastle:bcpkix-jdk18on", version.ref = "bouncycastle" }
+bouncycastle-util = { module = "org.bouncycastle:bcutil-jdk18on", version.ref = "bouncycastle" }
 eddsa = { module = "net.i2p.crypto:eddsa", version.ref = "eddsa" }
 slf4j-api = { module = "org.slf4j:slf4j-api", version.ref = "slf4j" }
 javax-inject = { module = "javax.inject:javax.inject", version.ref = "javaxInject" }

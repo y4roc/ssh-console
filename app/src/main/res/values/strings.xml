@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SSH Console</string>
+
+    <!-- Shared actions -->
+    <string name="action_back">Back</string>
+    <string name="action_save">Save</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_edit">Edit</string>
+    <string name="action_connect">Connect</string>
+
+    <!-- Host list -->
+    <string name="hosts_add">Add host</string>
+    <string name="hosts_favorite">Favourite</string>
+    <string name="hosts_open_sessions">Open sessions</string>
+    <string name="hosts_quick_connect_label">Search or connect</string>
+    <string name="hosts_quick_connect_placeholder">user@host:port</string>
+    <string name="hosts_quick_connect_action">Connect to %1$s</string>
+    <string name="hosts_empty_title">No hosts yet</string>
+    <string name="hosts_empty_body">Add a host, or type an address like user@example.com above to connect straight away.</string>
+
+    <!-- Host editor -->
+    <string name="host_editor_title_new">New host</string>
+    <string name="host_editor_title_edit">Edit host</string>
+    <string name="host_editor_label">Name</string>
+    <string name="host_editor_label_hint">Optional. Defaults to user@host.</string>
+    <string name="host_editor_hostname">Host</string>
+    <string name="host_editor_port">Port</string>
+    <string name="host_editor_username">User</string>
+    <string name="host_editor_auth">Authentication</string>
+    <string name="host_editor_auth_password">Password</string>
+    <string name="host_editor_initial_command">Command on login</string>
+    <string name="host_editor_initial_command_hint">Optional, for example: tmux attach</string>
+
+    <!-- Keys -->
+    <string name="keys_title">Keys</string>
+    <string name="keys_add">Add key</string>
+    <string name="keys_label">Name</string>
+    <string name="keys_passphrase">Passphrase</string>
+    <string name="keys_passphrase_hint">This key file is encrypted.</string>
+    <string name="keys_add_from_file">Import from a file</string>
+    <string name="keys_add_from_file_hint">Pick an OpenSSH, PKCS#8, PEM or PuTTY key.</string>
+    <string name="keys_add_from_clipboard">Paste from the clipboard</string>
+    <string name="keys_add_generate">Generate a new key</string>
+    <string name="keys_add_generate_hint">Created on this device; the private half never leaves it.</string>
+    <string name="keys_import_title">Import key</string>
+    <string name="keys_import_action">Import</string>
+    <string name="keys_import_done">Key imported</string>
+    <string name="keys_import_unreadable">That file could not be read</string>
+    <string name="keys_generate_title">Generate key</string>
+    <string name="keys_generate_action">Generate</string>
+    <string name="keys_generate_done">Key generated</string>
+    <string name="keys_generate_ed25519">Ed25519</string>
+    <string name="keys_generate_ed25519_hint">Recommended: short, fast, widely supported.</string>
+    <string name="keys_generate_rsa">RSA 4096</string>
+    <string name="keys_generate_rsa_hint">For servers that accept nothing else.</string>
+    <string name="keys_biometric_toggle">Require biometric unlock</string>
+    <string name="keys_biometric_hint">Ask for a fingerprint or the screen lock before this key is used.</string>
+    <string name="keys_biometric_unavailable">No fingerprint or screen lock is set up on this device.</string>
+    <string name="keys_empty_title">No keys yet</string>
+    <string name="keys_empty_body">Import a key file you already use, or generate one here and add its public key to the server\'s authorized_keys.</string>
+    <string name="keys_error_passphrase_required">This key needs a passphrase</string>
+    <string name="keys_error_wrong_passphrase">Wrong passphrase</string>
+    <string name="keys_error_unsupported">This is not a key file the app can read</string>
+    <string name="keys_error_duplicate">This key is already stored as \"%1$s\"</string>
+    <string name="keys_error_generic">Something went wrong</string>
+
+    <!-- Key detail -->
+    <string name="key_detail_title">Key</string>
+    <string name="key_detail_missing">This key no longer exists.</string>
+    <string name="key_detail_algorithm">Algorithm</string>
+    <string name="key_detail_fingerprint">Fingerprint</string>
+    <string name="key_detail_protection">Protection</string>
+    <string name="key_detail_protection_biometric">Encrypted in the Android Keystore, unlocked with biometrics</string>
+    <string name="key_detail_protection_keystore">Encrypted in the Android Keystore</string>
+    <string name="key_detail_public_key">Public key</string>
+    <string name="key_detail_public_key_hint">Add this line to ~/.ssh/authorized_keys on the server.</string>
+    <string name="key_detail_copy">Copy public key</string>
+    <string name="key_detail_share">Share public key</string>
+    <string name="key_detail_copied">Public key copied</string>
+    <string name="key_detail_delete_title">Delete this key?</string>
+    <string name="key_detail_delete_body">The private key is erased from this device and cannot be recovered.</string>
+
+    <!-- Terminal -->
+    <string name="terminal_reconnect">Reconnect</string>
+    <string name="terminal_show_keyboard">Show keyboard</string>
+    <string name="terminal_session_gone">This session is no longer open.</string>
+    <string name="terminal_password_title">Password</string>
+    <string name="terminal_password_label">Password</string>
+    <string name="terminal_password_retry">Permission denied. Try again.</string>
+    <string name="terminal_passphrase_title">Unlock \"%1$s\"</string>
+    <string name="terminal_passphrase_retry">Wrong passphrase. Try again.</string>
+
+    <!-- Host key verification -->
+    <string name="host_key_unknown_title">Unknown host</string>
+    <string name="host_key_unknown_body">%1$s has not been connected to before. Check that the fingerprint below matches the one on the server.</string>
+    <string name="host_key_changed_title">Host key has changed</string>
+    <string name="host_key_changed_body">%1$s presented a different key than the one stored.</string>
+    <string name="host_key_changed_warning">This can mean the server was reinstalled — or that someone is intercepting the connection. Only continue if you know why the key changed.</string>
+    <string name="host_key_offered">Offered (%1$s)</string>
+    <string name="host_key_stored">Stored</string>
+    <string name="host_key_trust">Trust and connect</string>
+    <string name="host_key_replace">Replace stored key</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_appearance">Appearance</string>
+    <string name="settings_theme_system">Follow the system</string>
+    <string name="settings_theme_light">Light</string>
+    <string name="settings_theme_dark">Dark</string>
+    <string name="settings_font_size">Terminal font size: %1$d sp</string>
+    <string name="settings_connection">Connection</string>
+    <string name="settings_default_username">Default user</string>
+    <string name="settings_default_username_hint">Used by quick connect when you type only a host name.</string>
+    <string name="settings_keep_alive">Keep-alive: %1$d s</string>
+    <string name="settings_keep_alive_hint">Sends a message on idle connections so routers do not drop them. 0 turns it off.</string>
+    <string name="settings_privacy">Privacy</string>
+    <string name="settings_block_screenshots">Block screenshots</string>
+    <string name="settings_block_screenshots_hint">Also hides the app contents in the recent-apps list.</string>
+
+    <!-- Biometrics -->
+    <string name="biometric_prompt_title">Unlock SSH key</string>
+
+    <!-- Session service -->
+    <string name="session_notification_channel">Open sessions</string>
+    <string name="session_notification_channel_description">Shown while SSH sessions are connected, so Android keeps them alive.</string>
+    <string name="session_notification_text">Tap to return to the terminal</string>
+    <string name="session_notification_disconnect_all">Disconnect all</string>
+    <plurals name="key_detail_delete_in_use">
+        <item quantity="one">%1$d host uses this key and will fall back to password authentication. The private key is erased from this device and cannot be recovered.</item>
+        <item quantity="other">%1$d hosts use this key and will fall back to password authentication. The private key is erased from this device and cannot be recovered.</item>
+    </plurals>
+    <plurals name="session_notification_title">
+        <item quantity="one">%1$d SSH session</item>
+        <item quantity="other">%1$d SSH sessions</item>
+    </plurals>
+</resources>

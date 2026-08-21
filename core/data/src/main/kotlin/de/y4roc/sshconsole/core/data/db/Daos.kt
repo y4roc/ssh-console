@@ -10,7 +10,6 @@ import kotlinx.coroutines.flow.Flow
 
 @Dao
 interface HostDao {
-
     @Query("SELECT * FROM hosts ORDER BY isFavorite DESC, lastConnectedAt DESC, label COLLATE NOCASE ASC")
     fun observeAll(): Flow<List<HostEntity>>
 
@@ -30,10 +29,16 @@ interface HostDao {
     suspend fun delete(id: Long)
 
     @Query("UPDATE hosts SET lastConnectedAt = :timestamp WHERE id = :id")
-    suspend fun markConnected(id: Long, timestamp: Long)
+    suspend fun markConnected(
+        id: Long,
+        timestamp: Long,
+    )
 
     @Query("UPDATE hosts SET isFavorite = :favorite WHERE id = :id")
-    suspend fun setFavorite(id: Long, favorite: Boolean)
+    suspend fun setFavorite(
+        id: Long,
+        favorite: Boolean,
+    )
 
     /** Clears the key reference from hosts that pointed at a key the user deleted. */
     @Query(
@@ -45,7 +50,6 @@ interface HostDao {
 
 @Dao
 interface SshKeyDao {
-
     @Query("SELECT * FROM ssh_keys ORDER BY label COLLATE NOCASE ASC")
     fun observeAll(): Flow<List<SshKeyEntity>>
 
@@ -59,7 +63,10 @@ interface SshKeyDao {
     suspend fun insert(key: SshKeyEntity): Long
 
     @Query("UPDATE ssh_keys SET label = :label WHERE id = :id")
-    suspend fun rename(id: Long, label: String)
+    suspend fun rename(
+        id: Long,
+        label: String,
+    )
 
     @Query("DELETE FROM ssh_keys WHERE id = :id")
     suspend fun delete(id: Long)
@@ -70,18 +77,25 @@ interface SshKeyDao {
 
 @Dao
 interface KnownHostDao {
-
     @Query("SELECT * FROM known_hosts ORDER BY hostname COLLATE NOCASE ASC, port ASC")
     fun observeAll(): Flow<List<KnownHostEntity>>
 
     @Query("SELECT * FROM known_hosts WHERE hostname = :hostname AND port = :port AND keyType = :keyType")
-    suspend fun find(hostname: String, port: Int, keyType: String): KnownHostEntity?
+    suspend fun find(
+        hostname: String,
+        port: Int,
+        keyType: String,
+    ): KnownHostEntity?
 
     @Upsert
     suspend fun upsert(knownHost: KnownHostEntity)
 
     @Query("DELETE FROM known_hosts WHERE hostname = :hostname AND port = :port AND keyType = :keyType")
-    suspend fun delete(hostname: String, port: Int, keyType: String)
+    suspend fun delete(
+        hostname: String,
+        port: Int,
+        keyType: String,
+    )
 
     @Query("DELETE FROM known_hosts WHERE id = :id")
     suspend fun deleteById(id: Long)

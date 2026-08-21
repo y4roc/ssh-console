@@ -27,8 +27,11 @@ class TofuHostKeyVerifier(
     private val confirmer: HostKeyConfirmer,
     private val now: () -> Long = System::currentTimeMillis,
 ) : HostKeyVerifier {
-
-    override fun verify(hostname: String, port: Int, key: PublicKey): Boolean {
+    override fun verify(
+        hostname: String,
+        port: Int,
+        key: PublicKey,
+    ): Boolean {
         val keyType = KeyType.fromKey(key).toString()
         val wireFormat = OpenSshKeys.wireFormat(key)
         val fingerprint = OpenSshKeys.fingerprintSha256(wireFormat)
@@ -38,17 +41,19 @@ class TofuHostKeyVerifier(
             val stored = hostKeyStore.find(hostname, port, keyType)
 
             when {
-                stored == null -> confirmAndStore(
-                    HostKeyPrompt.Unknown(hostname, port, keyType, fingerprint),
-                    encodedKey,
-                )
+                stored == null ->
+                    confirmAndStore(
+                        HostKeyPrompt.Unknown(hostname, port, keyType, fingerprint),
+                        encodedKey,
+                    )
 
                 stored.publicKeyBase64 == encodedKey -> true
 
-                else -> confirmAndStore(
-                    HostKeyPrompt.Changed(hostname, port, keyType, fingerprint, stored.fingerprintSha256),
-                    encodedKey,
-                )
+                else ->
+                    confirmAndStore(
+                        HostKeyPrompt.Changed(hostname, port, keyType, fingerprint, stored.fingerprintSha256),
+                        encodedKey,
+                    )
             }
         }
     }
@@ -58,9 +63,15 @@ class TofuHostKeyVerifier(
      * this host makes the server present the key we know, instead of a different one that would
      * look like a change.
      */
-    override fun findExistingAlgorithms(hostname: String, port: Int): List<String> = emptyList()
+    override fun findExistingAlgorithms(
+        hostname: String,
+        port: Int,
+    ): List<String> = emptyList()
 
-    private suspend fun confirmAndStore(prompt: HostKeyPrompt, encodedKey: String): Boolean {
+    private suspend fun confirmAndStore(
+        prompt: HostKeyPrompt,
+        encodedKey: String,
+    ): Boolean {
         if (!confirmer.confirm(prompt)) return false
         hostKeyStore.save(
             KnownHost(

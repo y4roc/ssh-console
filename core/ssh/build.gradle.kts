@@ -20,7 +20,10 @@ dependencies {
     api(projects.core.model)
 
     api(libs.sshj)
+    // sshj pulls in an older bcutil; keeping the Bouncy Castle artifacts on one version
+    // avoids duplicate classes at packaging time.
     implementation(libs.bouncycastle.prov)
+    implementation(libs.bouncycastle.util)
     implementation(libs.eddsa)
     implementation(libs.slf4j.api)
     implementation(libs.javax.inject)

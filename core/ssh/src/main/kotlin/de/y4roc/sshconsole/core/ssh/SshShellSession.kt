@@ -11,7 +11,6 @@ import java.io.OutputStream
  * about the other.
  */
 interface SshShellSession {
-
     /** Bytes coming back from the remote shell. */
     val inputStream: InputStream
 
@@ -21,17 +20,26 @@ interface SshShellSession {
     val isOpen: Boolean
 
     /** Tells the remote pty that the window changed size, so `htop` and friends redraw correctly. */
-    fun resize(columns: Int, rows: Int)
+    fun resize(
+        columns: Int,
+        rows: Int,
+    )
 
     /** Closes the shell, the channel and the connection. Safe to call more than once. */
     fun close()
 }
 
 /** Any failure while establishing or running a connection, with a message fit to show a user. */
-class SshConnectionException(message: String, cause: Throwable? = null) : Exception(message, cause)
+class SshConnectionException(
+    message: String,
+    cause: Throwable? = null,
+) : Exception(message, cause)
 
 /** The server rejected the credentials. */
-class SshAuthenticationException(message: String, cause: Throwable? = null) : Exception(message, cause)
+class SshAuthenticationException(
+    message: String,
+    cause: Throwable? = null,
+) : Exception(message, cause)
 
 /** The user declined to trust the host key, so the connection was abandoned. */
 class HostKeyRejectedException : Exception("The host key was not accepted")

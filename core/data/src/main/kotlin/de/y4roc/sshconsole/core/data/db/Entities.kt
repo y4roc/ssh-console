@@ -24,43 +24,47 @@ data class HostEntity(
     val isFavorite: Boolean,
     val lastConnectedAt: Long?,
 ) {
-    fun toModel(): Host = Host(
-        id = id,
-        label = label,
-        hostname = hostname,
-        port = port,
-        username = username,
-        auth = when (authType) {
-            AUTH_PUBLIC_KEY -> authKeyId?.let { AuthMethod.PublicKey(it) } ?: AuthMethod.Password
-            AUTH_KEYBOARD_INTERACTIVE -> AuthMethod.KeyboardInteractive
-            else -> AuthMethod.Password
-        },
-        initialCommand = initialCommand,
-        isFavorite = isFavorite,
-        lastConnectedAt = lastConnectedAt,
-    )
+    fun toModel(): Host =
+        Host(
+            id = id,
+            label = label,
+            hostname = hostname,
+            port = port,
+            username = username,
+            auth =
+                when (authType) {
+                    AUTH_PUBLIC_KEY -> authKeyId?.let { AuthMethod.PublicKey(it) } ?: AuthMethod.Password
+                    AUTH_KEYBOARD_INTERACTIVE -> AuthMethod.KeyboardInteractive
+                    else -> AuthMethod.Password
+                },
+            initialCommand = initialCommand,
+            isFavorite = isFavorite,
+            lastConnectedAt = lastConnectedAt,
+        )
 
     companion object {
         const val AUTH_PASSWORD = "password"
         const val AUTH_PUBLIC_KEY = "publickey"
         const val AUTH_KEYBOARD_INTERACTIVE = "keyboard-interactive"
 
-        fun fromModel(host: Host): HostEntity = HostEntity(
-            id = host.id,
-            label = host.label,
-            hostname = host.hostname,
-            port = host.port,
-            username = host.username,
-            authType = when (host.auth) {
-                is AuthMethod.Password -> AUTH_PASSWORD
-                is AuthMethod.PublicKey -> AUTH_PUBLIC_KEY
-                is AuthMethod.KeyboardInteractive -> AUTH_KEYBOARD_INTERACTIVE
-            },
-            authKeyId = (host.auth as? AuthMethod.PublicKey)?.keyId,
-            initialCommand = host.initialCommand,
-            isFavorite = host.isFavorite,
-            lastConnectedAt = host.lastConnectedAt,
-        )
+        fun fromModel(host: Host): HostEntity =
+            HostEntity(
+                id = host.id,
+                label = host.label,
+                hostname = host.hostname,
+                port = host.port,
+                username = host.username,
+                authType =
+                    when (host.auth) {
+                        is AuthMethod.Password -> AUTH_PASSWORD
+                        is AuthMethod.PublicKey -> AUTH_PUBLIC_KEY
+                        is AuthMethod.KeyboardInteractive -> AUTH_KEYBOARD_INTERACTIVE
+                    },
+                authKeyId = (host.auth as? AuthMethod.PublicKey)?.keyId,
+                initialCommand = host.initialCommand,
+                isFavorite = host.isFavorite,
+                lastConnectedAt = host.lastConnectedAt,
+            )
     }
 }
 
@@ -78,16 +82,17 @@ data class SshKeyEntity(
     val hasPassphrase: Boolean,
     val createdAt: Long,
 ) {
-    fun toModel(): SshKey = SshKey(
-        id = id,
-        label = label,
-        type = SshKeyType.fromAlgorithmName(algorithm) ?: SshKeyType.ED25519,
-        publicKeyOpenSsh = publicKeyOpenSsh,
-        fingerprintSha256 = fingerprintSha256,
-        requiresBiometricUnlock = requiresBiometricUnlock,
-        hasPassphrase = hasPassphrase,
-        createdAt = createdAt,
-    )
+    fun toModel(): SshKey =
+        SshKey(
+            id = id,
+            label = label,
+            type = SshKeyType.fromAlgorithmName(algorithm) ?: SshKeyType.ED25519,
+            publicKeyOpenSsh = publicKeyOpenSsh,
+            fingerprintSha256 = fingerprintSha256,
+            requiresBiometricUnlock = requiresBiometricUnlock,
+            hasPassphrase = hasPassphrase,
+            createdAt = createdAt,
+        )
 
     override fun equals(other: Any?): Boolean {
         if (this === other) return true
@@ -127,25 +132,27 @@ data class KnownHostEntity(
     val fingerprintSha256: String,
     val addedAt: Long,
 ) {
-    fun toModel(): KnownHost = KnownHost(
-        id = id,
-        hostname = hostname,
-        port = port,
-        keyType = keyType,
-        publicKeyBase64 = publicKeyBase64,
-        fingerprintSha256 = fingerprintSha256,
-        addedAt = addedAt,
-    )
+    fun toModel(): KnownHost =
+        KnownHost(
+            id = id,
+            hostname = hostname,
+            port = port,
+            keyType = keyType,
+            publicKeyBase64 = publicKeyBase64,
+            fingerprintSha256 = fingerprintSha256,
+            addedAt = addedAt,
+        )
 
     companion object {
-        fun fromModel(knownHost: KnownHost): KnownHostEntity = KnownHostEntity(
-            id = knownHost.id,
-            hostname = knownHost.hostname,
-            port = knownHost.port,
-            keyType = knownHost.keyType,
-            publicKeyBase64 = knownHost.publicKeyBase64,
-            fingerprintSha256 = knownHost.fingerprintSha256,
-            addedAt = knownHost.addedAt,
-        )
+        fun fromModel(knownHost: KnownHost): KnownHostEntity =
+            KnownHostEntity(
+                id = knownHost.id,
+                hostname = knownHost.hostname,
+                port = knownHost.port,
+                keyType = knownHost.keyType,
+                publicKeyBase64 = knownHost.publicKeyBase64,
+                fingerprintSha256 = knownHost.fingerprintSha256,
+                addedAt = knownHost.addedAt,
+            )
     }
 }

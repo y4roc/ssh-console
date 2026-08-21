@@ -2,9 +2,9 @@ package de.y4roc.sshconsole.core.data.di
 
 import android.content.Context
 import androidx.datastore.core.DataStore
+import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.preferencesDataStoreFile
-import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.room.Room
 import dagger.Module
 import dagger.Provides
@@ -23,10 +23,11 @@ import javax.inject.Singleton
 @Module
 @InstallIn(SingletonComponent::class)
 object DataModule {
-
     @Provides
     @Singleton
-    fun provideDatabase(@ApplicationContext context: Context): SshConsoleDatabase =
+    fun provideDatabase(
+        @ApplicationContext context: Context,
+    ): SshConsoleDatabase =
         Room.databaseBuilder(context, SshConsoleDatabase::class.java, SshConsoleDatabase.NAME).build()
 
     @Provides
@@ -40,7 +41,9 @@ object DataModule {
 
     @Provides
     @Singleton
-    fun provideSettingsDataStore(@ApplicationContext context: Context): DataStore<Preferences> =
+    fun provideSettingsDataStore(
+        @ApplicationContext context: Context,
+    ): DataStore<Preferences> =
         PreferenceDataStoreFactory.create(
             scope = CoroutineScope(Dispatchers.IO + SupervisorJob()),
             produceFile = { context.preferencesDataStoreFile("settings") },
